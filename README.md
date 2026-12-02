@@ -10,16 +10,13 @@ To develop a Generative AI-based Text-to-Image application using the Stable Diff
 
 #### Step 1: Model Configuration and Loading
 Import the required libraries and configure the Stable Diffusion model. Load the pre-trained model and set up the appropriate scheduler for image generation.
-
 #### Step 2: Image Generation
 Create a Python function that accepts a text prompt from the user and generates an image using the Stable Diffusion pipeline.
-
 #### Step 3: Gradio Interface Development
 Create a Gradio interface with a text input box, Submit button, and image output section. Launch the application to generate images from user-provided prompts.
 
 ### PROGRAM:
 ```python
-
 import torch
 import gradio as gr
 
@@ -27,19 +24,15 @@ from diffusers import (
     StableDiffusionPipeline,
     DPMSolverMultistepScheduler
 )
-
 from PIL import Image
 from IPython.display import display
-
 print("All libraries imported successfully!")
 print("Gradio Version:", gr.__version__)
 print("Torch Version:", torch.__version__)
-
 model_id = "stable-diffusion-v1-5/stable-diffusion-v1-5"
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 dtype = torch.float16 if device == "cuda" else torch.float32
-
 print("Device:", device)
 
 pipe = StableDiffusionPipeline.from_pretrained(
@@ -48,7 +41,6 @@ pipe = StableDiffusionPipeline.from_pretrained(
 )
 
 pipe = pipe.to(device)
-
 print("Stable Diffusion model loaded successfully!")
 
 
@@ -110,8 +102,6 @@ demo = gr.Interface(
 )
 
 print("Gradio interface created successfully!")
-
-
 demo.launch(share=False)
 ```
 
