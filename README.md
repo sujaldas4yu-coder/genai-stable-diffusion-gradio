@@ -69,7 +69,6 @@ def generate_image(prompt):
     except Exception as e:
         raise gr.Error("Image generation error: " + str(e))
 
-
 print("Image generation function created successfully!")
 
 demo = gr.Interface(
@@ -80,12 +79,10 @@ demo = gr.Interface(
         placeholder="Describe the image you want to generate",
         lines=3
     ),
-
     outputs=gr.Image(
         type="pil",
         label="Generated Image"
     ),
-
     title="AI Image Generation Using Generative AI",
 
     description="Generate AI images using text prompts.",
@@ -100,14 +97,12 @@ demo = gr.Interface(
 
     allow_flagging="never"
 )
-
 print("Gradio interface created successfully!")
 demo.launch(share=False)
 ```
 
 ### OUTPUT:
 <img width="1700" height="816" alt="image" src="https://github.com/user-attachments/assets/e37edc08-f241-4675-b2d7-80a66330d1d7" />
-
 
 ### RESULT:
 Successfully developed a Generative AI Text-to-Image application using Stable Diffusion and Gradio. The application accepts text prompts and generates corresponding images.
